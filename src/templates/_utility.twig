@@ -1,0 +1,28 @@
+<p>Nodecode AI connects Craft CMS 5 to the <a href="https://nodecode.ai/cyber" target="_blank" rel="noopener">Nodecode Cyber v1 and Decide v1 API</a> with architectural <a href="https://nodecode.ai/zero-data-retention" target="_blank" rel="noopener">Zero Data Retention</a>. No prompts, responses, or telemetry are logged or stored.</p>
+
+<table class="data fullwidth">
+    <tbody>
+        <tr>
+            <th>Base URL</th>
+            <td><code>{{ baseUrl }}</code></td>
+        </tr>
+        <tr>
+            <th>Default Model</th>
+            <td><code>{{ defaultModel }}</code></td>
+        </tr>
+        <tr>
+            <th>API Key</th>
+            <td>{{ configured ? 'Configured' : 'Not configured' }} (<code>{{ maskedKey }}</code>)</td>
+        </tr>
+        <tr>
+            <th>Timeout</th>
+            <td>{{ timeout }}s</td>
+        </tr>
+    </tbody>
+</table>
+
+<form method="post" accept-charset="UTF-8" style="margin-top: 20px;">
+    {{ actionInput('nodecode/utility/test-connection') }}
+    {{ csrfInput() }}
+    <button type="submit" class="btn submit">Test Connection</button>
+</form>

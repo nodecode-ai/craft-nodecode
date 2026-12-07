@@ -1,0 +1,82 @@
+{% import '_includes/forms.twig' as forms %}
+
+{{ forms.autosuggestField({
+    label: 'API Key'|t('nodecode'),
+    instructions: 'Enter your Nodecode API key or an environment variable such as `$NODECODE_API_KEY`. Create a key at [nodecode.ai/cyber](https://nodecode.ai/cyber).'|t('nodecode'),
+    id: 'apiKey',
+    name: 'apiKey',
+    value: settings.apiKey,
+    suggestEnvVars: true,
+    errors: settings.getErrors('apiKey'),
+}) }}
+
+{{ forms.autosuggestField({
+    label: 'Base URL'|t('nodecode'),
+    instructions: 'OpenAI-compatible Nodecode API base URL. HTTPS is required for all non-loopback hosts.'|t('nodecode'),
+    id: 'baseUrl',
+    name: 'baseUrl',
+    value: settings.baseUrl,
+    suggestEnvVars: true,
+    required: true,
+    errors: settings.getErrors('baseUrl'),
+}) }}
+
+{{ forms.autosuggestField({
+    label: 'Default Model'|t('nodecode'),
+    instructions: 'Default model ID (`nodecode-cyber-v1` or `nodecode-decide-v1`).'|t('nodecode'),
+    id: 'defaultModel',
+    name: 'defaultModel',
+    value: settings.defaultModel,
+    suggestEnvVars: true,
+    required: true,
+    errors: settings.getErrors('defaultModel'),
+}) }}
+
+{{ forms.textField({
+    label: 'Timeout (seconds)'|t('nodecode'),
+    instructions: 'HTTP request timeout between 1 and 300 seconds.'|t('nodecode'),
+    id: 'timeout',
+    name: 'timeout',
+    type: 'number',
+    min: 1,
+    max: 300,
+    value: settings.timeout,
+    errors: settings.getErrors('timeout'),
+}) }}
+
+{{ forms.textField({
+    label: 'Default Max Tokens'|t('nodecode'),
+    instructions: 'Default maximum output tokens per completion request.'|t('nodecode'),
+    id: 'maxTokens',
+    name: 'maxTokens',
+    type: 'number',
+    min: 1,
+    max: 131072,
+    value: settings.maxTokens,
+    errors: settings.getErrors('maxTokens'),
+}) }}
+
+{{ forms.textField({
+    label: 'Default Temperature'|t('nodecode'),
+    instructions: 'Sampling temperature from 0.0 to 2.0.'|t('nodecode'),
+    id: 'temperature',
+    name: 'temperature',
+    type: 'number',
+    step: '0.1',
+    min: 0,
+    max: 2,
+    value: settings.temperature,
+    errors: settings.getErrors('temperature'),
+}) }}
+
+{{ forms.textField({
+    label: 'Max Retries'|t('nodecode'),
+    instructions: 'Automatic retries on transient HTTP 429, 502, 503, or 504 responses (0 to 5).'|t('nodecode'),
+    id: 'maxRetries',
+    name: 'maxRetries',
+    type: 'number',
+    min: 0,
+    max: 5,
+    value: settings.maxRetries,
+    errors: settings.getErrors('maxRetries'),
+}) }}

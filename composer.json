@@ -1,0 +1,73 @@
+{
+    "name": "nodecode-ai/craft-nodecode",
+    "description": "Zero Data Retention AI integration for Craft CMS 5 powered by Nodecode Cyber v1 and Decide v1.",
+    "type": "craft-plugin",
+    "license": "MIT",
+    "homepage": "https://nodecode.ai/cyber",
+    "keywords": [
+        "craft",
+        "cms",
+        "craftcms",
+        "craft-plugin",
+        "ai",
+        "llm",
+        "nodecode",
+        "cyber",
+        "zero-data-retention",
+        "privacy",
+        "openai"
+    ],
+    "authors": [
+        {
+            "name": "Foresight Labs",
+            "email": "hi@nodecode.ai",
+            "homepage": "https://nodecode.ai"
+        }
+    ],
+    "support": {
+        "email": "hi@nodecode.ai",
+        "issues": "https://github.com/nodecode-ai/craft-nodecode/issues",
+        "source": "https://github.com/nodecode-ai/craft-nodecode",
+        "docs": "https://nodecode.ai/docs/cyber"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "craftcms/cms": "^5.0.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "nodecode\\craft\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "nodecode\\craft\\tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "craftcms/plugin-installer": true,
+            "yiisoft/yii2-composer": true
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "extra": {
+        "name": "Nodecode AI",
+        "handle": "nodecode",
+        "developer": "Foresight Labs",
+        "developerUrl": "https://nodecode.ai",
+        "documentationUrl": "https://nodecode.ai/docs/cyber",
+        "changelogUrl": "https://raw.githubusercontent.com/nodecode-ai/craft-nodecode/main/CHANGELOG.md",
+        "class": "nodecode\\craft\\Plugin",
+        "hasCpSettings": true,
+        "hasCpSection": false
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

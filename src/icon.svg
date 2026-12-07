@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Nodecode AI">
+  <rect width="128" height="128" rx="24" fill="#111827"/>
+  <rect x="10" y="10" width="108" height="108" rx="18" fill="none" stroke="#F97316" stroke-width="5"/>
+  <path d="M36 90V38h12l32 34V38h12v52H80L48 56v34H36z" fill="#FFFFFF"/>
+  <circle cx="92" cy="36" r="7" fill="#F97316"/>
+</svg>
